@@ -317,6 +317,19 @@ export const DEVICE_PROFILES = {
     features: { psram: true, buzzer: false, buttons: false, lcd: true, lvgl: true, touch: true },
     touch: { platform: "gt911", id: "device_touchscreen" }
   },
+  lanbon_l9: {
+    name: "Lanbon L9 170x320",
+    displayType: "color",
+    chip: "esp32",
+    board: "esp-wrover-kit",
+    displayPlatform: "mipi_spi",
+    displayModel: "ST7789V",
+    isPackageBased: true,
+    hardwarePackage: "hardware/lanbon-l9.yaml",
+    resolution: { width: 170, height: 320 },
+    features: { psram: true, buzzer: false, buttons: false, lcd: true, lvgl: true, touch: true, inverted_colors: true, proximity: true },
+    touch: { platform: "ft63x6", id: "my_touchscreen" }
+  },
   geekmagic_mini_esp8266: {
     name: "GeekMagic Mini (ESP8266)",
     displayType: "color",

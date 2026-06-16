@@ -60,6 +60,7 @@ describe('built-in device profiles', async () => {
         const tab5 = devices.DEVICE_PROFILES.m5stack_tab5;
         const guitionP4 = devices.DEVICE_PROFILES.guition_esp32_p4_jc4880p443;
         const guitionP4Large = devices.DEVICE_PROFILES.guition_esp32_p4_jc8012p4a1c;
+        const lanbon = devices.DEVICE_PROFILES.lanbon_l9;
         const geekMagic = devices.DEVICE_PROFILES.geekmagic_mini_esp8266;
 
         expect(tab5).toMatchObject({
@@ -102,6 +103,19 @@ describe('built-in device profiles', async () => {
         expect(guitionP4Large.features.touch).toBe(true);
         expect(guitionP4Large.touch.id).toBe('device_touchscreen');
         expect(devices.SUPPORTED_DEVICE_IDS).toContain('guition_esp32_p4_jc8012p4a1c');
+
+        expect(lanbon).toMatchObject({
+            name: 'Lanbon L9 170x320',
+            chip: 'esp32',
+            board: 'esp-wrover-kit',
+            displayPlatform: 'mipi_spi',
+            displayModel: 'ST7789V',
+            hardwarePackage: 'hardware/lanbon-l9.yaml',
+            resolution: { width: 170, height: 320 }
+        });
+        expect(lanbon.features.touch).toBe(true);
+        expect(lanbon.touch.platform).toBe('ft63x6');
+        expect(devices.SUPPORTED_DEVICE_IDS).toContain('lanbon_l9');
 
         expect(geekMagic).toMatchObject({
             name: 'GeekMagic Mini (ESP8266)',
